@@ -124,7 +124,8 @@ done
 [[ -n ${LINODE_TOKEN:-} ]] || die "LINODE_TOKEN is not set"
 export LINODE_CLI_TOKEN="$LINODE_TOKEN"
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/publish-album.XXXXXX")
+tmp_root=${TMPDIR:-/tmp}
+work=$(mktemp -d "${tmp_root%/}/publish-album.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/full" "$work/thumbs"
 
